@@ -49,7 +49,6 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1003);
         }
 
-        // Full-Screen Edge-to-Edge WebView (tanpa top bar native yang mengganggu)
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF0C120E);
 

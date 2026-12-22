@@ -235,11 +235,6 @@ public class FloatingService extends Service {
         } catch (Exception ignored) {}
     }
 
-    /**
-     * SMART ADAPTIVE SCALING:
-     * Menjaga seluruh tampilan mobile.html / web.html tetap 100% utuh, proporsional,
-     * dan tidak kepotong saat jendela ngambang diperkecil atau diputar ke Landscape!
-     */
     private void applySmartWebScaling(boolean immediate) {
         if (overlayWebView == null || windowParams == null) return;
         long now = System.currentTimeMillis();
@@ -342,7 +337,7 @@ public class FloatingService extends Service {
         trashBgDrawable = new GradientDrawable();
         trashBgDrawable.setShape(GradientDrawable.OVAL);
         trashBgDrawable.setColor(0xCC181C24);
-        trashBgDrawable.setStroke(dp(1.5f), 0x88FFFFFF);
+        trashBgDrawable.setStroke(dp(2), 0x88FFFFFF);
         wrap.setBackground(trashBgDrawable);
         wrap.setElevation(dp(10));
 
@@ -399,7 +394,7 @@ public class FloatingService extends Service {
         isOverTrash = hot;
         if (trashBgDrawable != null) {
             trashBgDrawable.setColor(hot ? 0xEEEF4444 : 0xCC181C24);
-            trashBgDrawable.setStroke(dp(1.5f), hot ? 0xFFFFFFFF : 0x88FFFFFF);
+            trashBgDrawable.setStroke(dp(2), hot ? 0xFFFFFFFF : 0x88FFFFFF);
         }
         if (trashView != null) {
             trashView.animate().scaleX(hot ? 1.18f : 1f).scaleY(hot ? 1.18f : 1f).setDuration(100).start();
@@ -553,7 +548,6 @@ public class FloatingService extends Service {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
 
-        // SLIM MODERN HANDLE BAR (Pil halus di tengah, adaptif tema)
         topHandleBar = new FrameLayout(this);
         topHandleBar.setBackgroundColor(0xFF131D16);
 
@@ -648,7 +642,6 @@ public class FloatingService extends Service {
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
         ));
 
-        // FLOATING CONTROL DOCK (5 Ikon Vektor Tajam — 100% Anti-Wrap & Anti-Kepotong)
         quickMenu = new LinearLayout(this);
         quickMenu.setOrientation(LinearLayout.HORIZONTAL);
         quickMenu.setGravity(Gravity.CENTER_VERTICAL);
@@ -674,7 +667,6 @@ public class FloatingService extends Service {
         qmLp.topMargin = barHeightPx + dp(5);
         rootOverlay.addView(quickMenu, qmLp);
 
-        // SUDUT DRAG-RESIZE VEKTOR + REAL-TIME SMART AUTO-SCALE
         View resizeGrip = new View(this) {
             final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             {
@@ -785,7 +777,6 @@ public class FloatingService extends Service {
                     c.drawArc(rf, 90, 180, true, fillP);
                 } else if (iconType == ICO_SIZE) {
                     float d = dp(5.5f);
-                    // Panah diagonal resize (pojok kiri atas & kanan bawah)
                     c.drawLine(cx - d, cy - d, cx - d + dp(4), cy - d, p);
                     c.drawLine(cx - d, cy - d, cx - d, cy - d + dp(4), p);
                     c.drawLine(cx + d, cy + d, cx + d - dp(4), cy + d, p);
@@ -813,8 +804,8 @@ public class FloatingService extends Service {
         btn.setBackground(bg);
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-        lp.leftMargin = dp(2.5f);
-        lp.rightMargin = dp(2.5f);
+        lp.leftMargin = dp(3);
+        lp.rightMargin = dp(3);
         btn.setLayoutParams(lp);
         btn.setOnClickListener(onClick);
         return btn;

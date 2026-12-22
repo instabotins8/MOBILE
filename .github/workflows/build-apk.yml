@@ -5,6 +5,10 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+concurrency:
+  group: apk-build-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -30,29 +34,29 @@ jobs:
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
 
       - name: Build APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename Output APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Chiwawa-Studio-v2.0.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Chiwawa-Studio-v2.1.${{ github.run_number }}.apk
           cp app/build/outputs/apk/debug/app-debug.apk Chiwawa-Studio-Latest.apk
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Chiwawa-Studio-APK
-          path: Chiwawa-Studio-v2.0.${{ github.run_number }}.apk
+          path: Chiwawa-Studio-v2.1.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: Chiwawa Studio v2.0.${{ github.run_number }}
+          tag_name: v2.1.${{ github.run_number }}
+          name: Chiwawa Studio v2.1.${{ github.run_number }}
           body: |
             Update Chiwawa Studio Android App:
             - Full-screen tanpa top bar lama (tombol Mode Ngambang menyatu rapi di UI)
             - Smart Adaptive Auto-Scale saat minimize/resize & landscape (anti kepotong)
             - Control Dock 5-ikon vektor rapi + Bubble Drag-to-Close + Auto Theme Sync
           files: |
-            Chiwawa-Studio-v2.0.${{ github.run_number }}.apk
+            Chiwawa-Studio-v2.1.${{ github.run_number }}.apk
             Chiwawa-Studio-Latest.apk
