@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNum = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'id.my.chiwawa.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'id.my.chiwawa.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 200 + runNum
+        versionName '2.0.' + runNum
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
